@@ -1985,6 +1985,18 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   name: "Client"
 });
@@ -77678,9 +77690,36 @@ var render = function() {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _c("div")
+  return _vm._m(0)
 }
-var staticRenderFns = []
+var staticRenderFns = [
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", [
+      _c("section", { staticClass: "content-header" }, [
+        _c("h1", [
+          _vm._v("\n            Gestion des Clients\n            "),
+          _c("small")
+        ]),
+        _vm._v(" "),
+        _c("ol", { staticClass: "breadcrumb" }, [
+          _c("li", [
+            _c("a", { attrs: { href: "#" } }, [
+              _c("i", { staticClass: "fa fa-dashboard" }),
+              _vm._v("Tableau de bord")
+            ])
+          ]),
+          _vm._v(" "),
+          _c("li", [_vm._v("Client")]),
+          _vm._v(" "),
+          _c("li", { staticClass: "active" }, [_vm._v("Gestionaire")])
+        ])
+      ])
+    ])
+  }
+]
 render._withStripped = true
 
 
@@ -78283,17 +78322,6 @@ var render = function() {
           ]),
           _vm._v(" "),
           _vm._m(2),
-          _vm._v(" "),
-          _c(
-            "li",
-            [
-              _c("router-link", { attrs: { to: "/categories" } }, [
-                _c("i", { staticClass: "fa fa-list-alt" }),
-                _c("span", [_vm._v("Categories")])
-              ])
-            ],
-            1
-          ),
           _vm._v(" "),
           _vm._m(3),
           _vm._v(" "),

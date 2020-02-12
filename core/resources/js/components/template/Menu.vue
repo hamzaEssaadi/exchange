@@ -18,7 +18,7 @@
                 <li class="header">NAVIGATION PRINCIPALE</li>
                 <li><a href="#"><i class="fa fa-dashboard"></i> <span>Tableau de bord</span></a></li>
 
-                <li><router-link to="/categories"><i class="fa fa-list-alt"></i><span>Categories</span></router-link></li>
+
                 <li class="treeview">
                     <a href="#">
                         <i class="fa fa-product-hunt"></i> <span>Produits</span>
