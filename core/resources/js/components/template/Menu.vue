@@ -34,7 +34,7 @@
                         </li>
                     </ul>
                 </li>
-                <li><router-link to="/clients"><i class="fa fa-user"></i><span>Clients</span></router-link></li>
+                <li><router-link to="/admin/clients"><i class="fa fa-user"></i><span>Clients</span></router-link></li>
             </ul>
         </section>
         <!-- /.sidebar -->

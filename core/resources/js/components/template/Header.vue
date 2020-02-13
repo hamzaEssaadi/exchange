@@ -141,7 +141,7 @@
                                     <a href="#" class="btn btn-default btn-flat">Profile</a>
                                 </div>
                                 <div class="pull-right">
-                                    <router-link to="/logout" class="btn btn-default btn-flat">
+                                    <router-link to="/admin/logout" class="btn btn-default btn-flat">
                                         Logout
                                     </router-link>
                                 </div>

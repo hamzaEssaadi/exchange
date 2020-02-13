@@ -9,13 +9,13 @@ import Client from './components/Clients/Index'
 
 const routes = [
     {
-        path: '/',
+        path: '/admin',
         component: App,
         name: 'app',
         meta: {requiresAuth: true},
         children:[
             {
-                path: '/clients',
+                path: '/admin/clients',
                 component:Client,
                 name:'client',
                 meta:{requiresAuth:true}
@@ -23,13 +23,13 @@ const routes = [
         ]
     },
     {
-        path: '/login',
+        path: '/admin/login',
         component: Login,
         name: 'login',
         meta: {requiresAuth: false}
     },
     {
-        path: '/logout',
+        path: '/admin/logout',
         component: Logout,
         name: 'logout',
         meta: {requiresAuth: false}

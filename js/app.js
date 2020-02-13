@@ -2104,11 +2104,11 @@ __webpack_require__.r(__webpack_exports__);
 
       _this.$loading(false);
 
-      _this.$router.push('/login');
+      _this.$router.push('/admin/login');
     })["catch"](function (error) {
       _this.$store.commit('logout');
 
-      _this.$router.push('/login');
+      _this.$router.push('/admin/login');
     }).then(function (res) {
       return _this.$loading(false);
     });
@@ -2179,7 +2179,7 @@ __webpack_require__.r(__webpack_exports__);
       if (error.response) {
         if (error.response.status === 400) {
           that.$store.commit('logout');
-          that.$router.push('/login');
+          that.$router.push('admin/login');
         }
       }
 
@@ -78027,7 +78027,7 @@ var render = function() {
                       "router-link",
                       {
                         staticClass: "btn btn-default btn-flat",
-                        attrs: { to: "/logout" }
+                        attrs: { to: "/admin/logout" }
                       },
                       [
                         _vm._v(
@@ -78328,7 +78328,7 @@ var render = function() {
           _c(
             "li",
             [
-              _c("router-link", { attrs: { to: "/clients" } }, [
+              _c("router-link", { attrs: { to: "/admin/clients" } }, [
                 _c("i", { staticClass: "fa fa-user" }),
                 _c("span", [_vm._v("Clients")])
               ])
@@ -95390,14 +95390,14 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODU
 
 
 var routes = [{
-  path: '/',
+  path: '/admin',
   component: _components_template_App__WEBPACK_IMPORTED_MODULE_4__["default"],
   name: 'app',
   meta: {
     requiresAuth: true
   },
   children: [{
-    path: '/clients',
+    path: '/admin/clients',
     component: _components_Clients_Index__WEBPACK_IMPORTED_MODULE_5__["default"],
     name: 'client',
     meta: {
@@ -95405,14 +95405,14 @@ var routes = [{
     }
   }]
 }, {
-  path: '/login',
+  path: '/admin/login',
   component: _components_auth_Login__WEBPACK_IMPORTED_MODULE_2__["default"],
   name: 'login',
   meta: {
     requiresAuth: false
   }
 }, {
-  path: '/logout',
+  path: '/admin/logout',
   component: _components_auth_Logout__WEBPACK_IMPORTED_MODULE_3__["default"],
   name: 'logout',
   meta: {

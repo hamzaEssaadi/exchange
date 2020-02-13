@@ -19,8 +19,10 @@ class CreateClientsTable extends Migration
             $table->string('tel');
             $table->boolean('show_tel');
             $table->string('city');
-            $table->string('email');
+            $table->string('email')->unique();
+            $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->rememberToken();
             $table->timestamps();
         });
     }

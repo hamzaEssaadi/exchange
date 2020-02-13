@@ -9,10 +9,10 @@
             axios.post('/api/auth/logout').then(res => {
                 this.$store.commit('logout');
                 this.$loading(false);
-                this.$router.push('/login');
+                this.$router.push('/admin/login');
             }).catch(error=>{
                 this.$store.commit('logout');
-                this.$router.push('/login');
+                this.$router.push('/admin/login');
             }).then(res=>this.$loading(false));
         }
     }
