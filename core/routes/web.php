@@ -49,6 +49,9 @@ middleware('client.emails.verified');
     Route::get('email/resend','Auth\ClientVerificationController@resend')->name('client.verification.resend');
     Route::get('email/verify','Auth\ClientVerificationController@show')->name('client.verification.notice');
     Route::get('email/verify/{id}','Auth\ClientVerificationController@verify')->name('client.verification.verify');
+// facebook login
+    Route::get('login/facebook', 'Auth\ClientLoginController@redirectToProvider');
+    Route::get('login/facebook/callback', 'Auth\ClientLoginController@handleProviderCallback');
 
 //Route::get('/verify-email',function(){
 //    return view('client.auth.email-verify');

@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Client;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
 use Illuminate\Support\Facades\Auth;
+use Laravel\Socialite\Facades\Socialite;
 
 class ClientLoginController extends Controller
 {
@@ -60,5 +62,40 @@ class ClientLoginController extends Controller
     {
         Auth::guard('client')->logout();
         return redirect('/');
+    }
+
+    /**
+     * Redirect the user to the GitHub authentication page.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function redirectToProvider()
+    {
+        return Socialite::driver('facebook')->redirect();
+    }
+
+    /**
+     * Obtain the user information from GitHub.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function handleProviderCallback()
+    {
+        $user = Socialite::driver('facebook')->user();
+        $findUser=Client::where('email',$user->getEmail())->first();
+        if($findUser){
+            auth('client')->login($findUser);
+            return redirect(route('home'));
+        }
+        $client=new Client();
+        $client->email=$user->getEmail();
+        $client->name=$user->getName();
+        $client->password=bcrypt(123456);
+        $client->markEmailAsVerified();
+        $client->save();
+        auth('client')->login($client);
+        return redirect(route('home'));
+
+        // $user->token;
     }
 }
