@@ -54,7 +54,7 @@ class ClientResetPasswordController extends Controller
 
     public function showResetForm(Request $request, $token = null)
     {
-        return view('auth.passwords.reset-client')->with(
+        return view('client.auth.passwords.reset-client')->with(
             ['token' => $token, 'email' => $request->email]
         );
     }

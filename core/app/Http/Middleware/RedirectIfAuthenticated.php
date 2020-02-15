@@ -17,10 +17,17 @@ class RedirectIfAuthenticated
      */
     public function handle($request, Closure $next, $guard = null)
     {
-        if (Auth::guard($guard)->check()) {
-            return redirect('/home');
+        switch ($guard){
+            case 'client': {
+                if(Auth::guard('client')->check())
+                    return redirect('/');
+            }
+            default :{
+                if(Auth::guard('web')->check()){
+                    return redirect('/admin');
+                }
+            }
         }
-
         return $next($request);
     }
 }

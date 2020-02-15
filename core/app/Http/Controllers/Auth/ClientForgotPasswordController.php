@@ -40,4 +40,5 @@ class ClientForgotPasswordController extends Controller
     {
         return view('client.auth.passwords.email-client');
     }
+
 }

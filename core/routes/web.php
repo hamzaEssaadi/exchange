@@ -25,19 +25,33 @@ Route::get('admin/{any}/{any1}/{any2}',function (){return view('app');});
 Route::get('admin/{any}/{any1}/{any2}/{any3}',function (){return view('app');});
 
 Route::prefix('/admin')->group(function(){
-    Auth::routes();
+//    Auth::routes(['register'=>false]);
+    Auth::routes(['verify'=>true]);
 });
 
-Route::get('/home', 'HomeController@index')->name('home');
+Route::get('/home', 'HomeController@index')->name('home')->
+middleware('client.emails.verified');
 
 
     Route::get('/login', 'Auth\ClientLoginController@showLoginForm')->name('client.login');
     Route::post('/login', 'Auth\ClientLoginController@login')->name('client.login.submit');
-    Route::get('/logout', 'Auth\ClientLoginController@logout')->name('client.logout');
+    Route::post('/logout', 'Auth\ClientLoginController@logout')->name('client.logout');
 
 // Password reset routes
     Route::post('/password/email', 'Auth\ClientForgotPasswordController@sendResetLinkEmail')->name('client.password.email');
     Route::get('/password/reset', 'Auth\ClientForgotPasswordController@showLinkRequestForm')->name('client.password.request');
     Route::post('/password/reset', 'Auth\ClientResetPasswordController@reset');
     Route::get('/password/reset/{token}', 'Auth\ClientResetPasswordController@showResetForm')->name('client.password.reset');
+// Register client
+    Route::get('/register','Auth\ClientRegisterController@showRegistrationForm');
+    Route::post('/register','Auth\ClientRegisterController@register')->name('client.register');
+// Email verify
+    Route::get('email/resend','Auth\ClientVerificationController@resend')->name('client.verification.resend');
+    Route::get('email/verify','Auth\ClientVerificationController@show')->name('client.verification.notice');
+    Route::get('email/verify/{id}','Auth\ClientVerificationController@verify')->name('client.verification.verify');
+
+//Route::get('/verify-email',function(){
+//    return view('client.auth.email-verify');
+//})->middleware('auth:client')->name('client.email.verification');
+
 

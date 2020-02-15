@@ -7,6 +7,7 @@
             <div class="panel panel-default">
                 <div class="panel-heading">CLIENT Login</div>
                 <div class="panel-body">
+
                     <form class="form-horizontal" role="form" method="POST" action="{{ route('client.login.submit') }}">
                         {{ csrf_field() }}
 

@@ -67,13 +67,17 @@
         <div class="flex-center position-ref full-height">
             @if (Route::has('login'))
                 <div class="top-right links">
-                    @auth
+                    @auth('client')
                         <a href="{{ url('/home') }}">Home</a>
+                        <form method="post" action="{{route('client.logout')}}">
+                            @csrf
+                            <button type="submit">logout</button>
+                        </form>
                     @else
-                        <a href="{{ route('client.login') }}">Login</a>
+                        <a href="{{ route('client.login') }}">Login </a>
 
-                        @if (Route::has('register'))
-{{--                            <a href="{{ route('client.register') }}">Register</a>--}}
+                        @if (Route::has('client.register'))
+                            <a href="{{ route('client.register') }}">Register</a>
                         @endif
                     @endauth
                 </div>
