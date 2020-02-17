@@ -47,7 +47,7 @@
                 if(error.response) {
                     if (error.response.status === 400) {
                         that.$store.commit('logout');
-                        that.$router.push('admin/login');
+                        that.$router.push('/admin/login');
                     }
                 }
                 return Promise.reject(error);

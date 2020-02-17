@@ -17,6 +17,7 @@
             <ul class="sidebar-menu" data-widget="tree">
                 <li class="header">NAVIGATION PRINCIPALE</li>
                 <li><a href="#"><i class="fa fa-dashboard"></i> <span>Tableau de bord</span></a></li>
+                <li><router-link to="/admin/categories"><i class="fa fa-list-alt"></i><span>Catégories</span></router-link></li>
 
 
                 <li class="treeview">

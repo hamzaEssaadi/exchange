@@ -6,6 +6,7 @@ import Login from './components/auth/Login'
 import Logout from './components/auth/Logout'
 import App from './components/template/App'
 import Client from './components/Clients/Index'
+import Categories from './components/Categories/Index';
 
 const routes = [
     {
@@ -14,6 +15,12 @@ const routes = [
         name: 'app',
         meta: {requiresAuth: true},
         children:[
+            {
+                path: '/admin/categories',
+                component:Categories,
+                name:'categories',
+                meta:{requiresAuth:true}
+            },
             {
                 path: '/admin/clients',
                 component:Client,

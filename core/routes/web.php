@@ -50,8 +50,11 @@ middleware('client.emails.verified');
     Route::get('email/verify','Auth\ClientVerificationController@show')->name('client.verification.notice');
     Route::get('email/verify/{id}','Auth\ClientVerificationController@verify')->name('client.verification.verify');
 // facebook login
-    Route::get('login/facebook', 'Auth\ClientLoginController@redirectToProvider');
-    Route::get('login/facebook/callback', 'Auth\ClientLoginController@handleProviderCallback');
+    Route::get('login/socialite/{network}', 'Auth\ClientLoginController@redirectToProvider');
+    Route::get('login/socialite/{network}/callback', 'Auth\ClientLoginController@handleProviderCallback');
+// facebook login
+//    Route::get('login/facebook', 'Auth\ClientLoginController@redirectToProvider');
+//    Route::get('login/facebook/callback', 'Auth\ClientLoginController@handleProviderCallback');
 
 //Route::get('/verify-email',function(){
 //    return view('client.auth.email-verify');

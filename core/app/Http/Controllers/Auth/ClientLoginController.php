@@ -69,9 +69,9 @@ class ClientLoginController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function redirectToProvider()
+    public function redirectToProvider($network)
     {
-        return Socialite::driver('facebook')->redirect();
+        return Socialite::driver($network)->redirect();
     }
 
     /**
@@ -79,9 +79,9 @@ class ClientLoginController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function handleProviderCallback()
+    public function handleProviderCallback($network)
     {
-        $user = Socialite::driver('facebook')->user();
+        $user = Socialite::driver($network)->user();
         $findUser=Client::where('email',$user->getEmail())->first();
         if($findUser){
             auth('client')->login($findUser);
