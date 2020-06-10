@@ -1,0 +1,416 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap');
+
+
+
+
+header .container .top-header .logo{
+    height: 76px;
+    width: 130px;
+    padding: .5rem;
+    margin-top: .3rem;
+}
+
+header .container .top-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    font-weight: bold;
+    margin-top: 0.7rem;
+    border: none;
+    box-shadow: 0 0 12px 8px #EBEFFF;
+    padding:0 1rem;
+}
+
+
+header .container .top-header .nav #post-add-btn{
+    font-size: 16px;
+    padding: 5px;
+}
+
+header .container .top-header .nav #post-add-btn{
+    display: none;
+}
+header .container .top-header .nav #user-btn,
+header .container .top-header .nav #connect-btn {
+    display: none;
+}
+
+
+/* Side menu *********************************************************************** */
+header .container{
+    margin-top: -1rem;
+}
+
+header .container .top-header .nav #hamberger-menu{
+    display: inline;
+    padding-left: .6rem;
+}
+
+header .container .top-header .overlay-menu{
+    top: 0;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    height: 100%;
+    width: 100%;
+    background-color: black;
+    z-index: 2;
+    opacity: .6;
+    cursor: pointer;
+}
+header .container .top-header .side-menu{
+    width: calc(100% - 40px);  
+    background-color: white;
+    opacity: 1;
+    position: fixed;
+    z-index: 3;
+    left: -500px;
+    top: 0;
+    bottom: 0;
+    transition: left .3s ease-in-out;
+    overflow-y: scroll;
+    height: 100vh;
+    display: block;
+    
+}
+
+header .container .top-header .side-menu ul{
+    z-index: 4;
+}
+header .container .top-header .nav #hamberger-menu{
+    cursor: pointer;
+}
+
+header .container .top-header .side-menu::before{
+    content: "";
+    width: 100%;
+    position: absolute;
+    height: 400px;
+    background-color: #EBEFFF;
+    z-index: -1;
+}
+header .container .top-header .side-menu img{
+    width: 212px;
+    display: block;
+    margin: 2rem auto .5rem auto;
+    height: 132px;
+}
+
+header .container .top-header .side-menu .container{
+    padding: .4rem 1rem;
+}
+
+header .container .top-header .side-menu .container .user-menu{
+    margin-top: 0;
+    font-weight: 400;
+}
+header .container .top-header .side-menu .container .user-menu li a{
+    margin-left: 1rem;
+font-size: 16px;
+}
+
+
+header .container .top-header .side-menu .container h1,
+header .container .top-header .side-menu .container h4{
+    font-weight: 300;
+    padding: .5rem 0;
+}
+header .container .top-header .side-menu .container h4{
+    padding: 0;
+}
+header .container .top-header .side-menu .container .connect-side-menu{
+    display: block;
+    color: white;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 200;
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 16px;
+    padding: .4rem;
+}
+header .container .top-header .side-menu .container .categories-side-menu{
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    grid-gap: 1rem;
+}
+
+header .container .top-header .side-menu .container .category-side-menu-items{
+    flex: 1;
+    padding: .5rem 1rem;
+    text-align: center;
+    border-radius: 6px;
+   
+}
+header .container .top-header .side-menu .container .category-side-menu-items a{
+    color: white;
+    text-transform: uppercase;
+    font-weight: 400;
+   
+}
+header .container .top-header .side-menu .container .category-side-menu-items.informatics{
+    background-color:#07BB9C ;
+}
+header .container .top-header .side-menu .container .category-side-menu-items.maison{
+    background-color: #9721FE;
+}
+header .container .top-header .side-menu .container .category-side-menu-items.cars{
+    background-color: #FFBA21;
+}
+header .container .top-header .side-menu .container .category-side-menu-items.games{
+    background-color: #1844FC;
+    padding-top: 7px;;
+}
+header .container .top-header .side-menu .container .post-btn{
+    margin-top: 1rem;
+    background-color: #EBEFFF;
+    color: #1844FC;
+    padding: .5rem 1rem;
+    text-transform: uppercase;
+    overflow: auto;
+    display: block;
+    text-align: center;
+}
+
+header .container .top-header .side-menu .container ul{
+    margin-top: 1rem;   
+}
+header .container .top-header .side-menu .container ul li{
+    padding: .5rem 0;
+}
+header .container .top-header .side-menu .container .user-menu li::after{
+    content: '';
+    width: 90%;
+    margin: 0 auto;
+    height: 1px;
+    background-color: lightgrey;
+    display: block;
+    margin-top: 12px;
+}
+
+header .container .top-header .side-menu .container ul li a{
+    text-transform: uppercase;
+}
+
+/* End side menu ***********************************************************************************/
+
+/* Search bar ***************************************************************************************/
+header .container .search-bar{
+    background-color :transparent;
+    box-shadow: none;
+    margin-top: -1rem;
+    padding: 3rem 1rem 0;
+}
+header .container .search-bar::before{
+    content: none;
+}
+header .container .search-bar form {
+    flex-direction: column;
+}
+header .container .search-bar form .group-input input,
+header .container .search-bar form .group-input select{
+    width: 100%;
+    border-radius: 2px;
+}
+header .container .search-bar form .group-input label{
+    display: none;
+}
+
+header .container .search-bar form button[type="submit"] {
+    margin-top: .7rem;
+    width: 100%;
+    display: block;
+}
+header .container .search-bar form button[type="submit"] i {
+    width: unset;
+}
+header .container .search-bar form button[type="submit"] span {
+    display: inline-block;
+}
+header .container .search-bar form .group-input input, header .container .search-bar form .group-input select {
+    padding: .65rem;
+}
+/* End Search bar ************************************************************************************* */
+
+.mobile-container{
+    display: block;
+    padding: 0 1rem;
+}
+
+.mobile-devider{
+    display: flex;
+    padding: 0rem 1rem;
+    margin: 1.5rem 0;
+    align-items: center;
+}
+.mobile-devider .line{
+    flex: 1;
+    background-color: #8D8D8D;
+    height: 1.5px;
+    margin: 0 1.5rem;
+}
+.mobile-devider span{
+    color: #07BB9C;
+}
+
+.add-post-main-page-mobile{
+    display: block;
+    padding: .3rem 1rem;
+    text-transform: uppercase;
+    text-align: center;
+    font-weight: bold;
+    font-size: 14px;
+    color: white;
+    background: linear-gradient(to right,#1844FC,#07BB9C);
+    border-radius: 50px;
+    padding: .5rem;
+}
+/* Categories ********************************************************************************************************* */
+#top-categories {
+    margin-top: 3rem;
+}
+#top-categories .container h1 {
+    font-size: 26px;
+    line-height: 1.3;
+}
+#top-categories .container h3 {
+    font-size: 16px;
+}
+#top-categories .container .categories{
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+}
+#top-categories .container .categories .category-item .category-link{
+    display: block;
+    margin-top: unset;
+    font-size: 16px;
+}
+#top-categories .container .categories .category-item a {
+    display: none;
+}
+#top-categories .container .categories .category-item h3{
+    margin-bottom: unset;
+}
+/* End categories ********************************************************************************************************** */
+
+/* Video ************************************************************************************ */
+#video .container{
+    padding: 0 1rem;
+    margin-top: 2rem;
+    flex-direction: column;
+}
+#video .container .text #post-add-btn {
+    display: none;
+}
+#video .container .video iframe {
+    height: 200px;
+    width: 100%;
+}
+/* ************************************************************************************************** */
+
+/* Statistics**************************************************************************************** */
+
+#statistics{
+    margin-top: 3rem;
+}
+#statistics .container{
+   
+    padding: 1rem 1rem;
+}
+#statistics .container .left p, #statistics .container .right p{
+    font-size: 12px;
+    padding-left: 0.5rem;
+}
+#statistics .container >img{
+    display: none;
+}
+
+/* ******************************************************************************** */
+
+/* Examples****************************************************************************************** */
+
+#examples .container{
+    padding: 0 1rem;
+}
+#examples .container .line1 .top #informatics {
+    margin-left: 1rem;
+}
+.thumbnail {
+    height: 130px;
+    flex: 1;
+    margin: .1rem;
+}
+#examples .container .line2 .top #jardin{
+    margin-right: 1rem;
+}
+#examples .container .line2 .top #jardin {
+    flex: 3;
+}
+
+#examples-2 .container {
+    padding: 0 1rem;
+}
+#examples-2 .container .line1 .top #cars {
+    margin-left: 1rem;
+}
+
+#examples-2 .container .line2 .top #games{
+    flex: 3;
+    margin-right: 1rem;
+}
+
+/* ********************************************************************************************************* */
+
+
+/* Explorer *************************************************************************************************** */
+
+#explore{
+    padding: 0;
+    flex-direction: column;
+
+}
+#explore h2{
+    font-size: 15px;
+    text-align: center;
+}
+#explore img {
+    width: 100%;
+}
+
+/* End explore *********************************************************************************************** */
+
+
+
+/* Footer ************************************************************************************************** */
+
+footer{
+    margin-top: 2rem;
+}
+
+footer .container{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    padding: 0 1rem;
+    row-gap: 1rem;
+}
+footer .container ul{
+    font-size: 13px;
+}
+footer .container div h3{
+    font-size: 13px;
+}
+footer  p{
+    font-size: 13px;
+}
+/* ******************************************************************************************************** */
+
+@media screen and (max-width:320px){
+    footer .container ul{
+        font-size: 12px;
+    }
+    footer .container div h3{
+        font-size: 12px;
+    }
+}

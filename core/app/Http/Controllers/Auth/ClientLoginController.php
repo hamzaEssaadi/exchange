@@ -95,7 +95,20 @@ class ClientLoginController extends Controller
         $client->save();
         auth('client')->login($client);
         return redirect(route('home'));
+    }
 
-        // $user->token;
+    function loginModal(Request $request){
+        $this->validateLogin($request);
+        if (method_exists($this, 'hasTooManyLoginAttempts') &&
+            $this->hasTooManyLoginAttempts($request)) {
+            $this->fireLockoutEvent($request);
+            return response()->json('hasTooManyLoginAttempts',406);
+        }
+        if ($this->attemptLogin($request)) {
+            return response()->json('logged-successfully',200);
+        }
+        $this->incrementLoginAttempts($request);
+
+        return $this->sendFailedLoginResponse($request);
     }
 }
