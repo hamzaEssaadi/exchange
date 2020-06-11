@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
 
 class ClientLoginController extends Controller
@@ -97,7 +98,7 @@ class ClientLoginController extends Controller
         return redirect(route('home'));
     }
 
-    function loginModal(Request $request){
+    public function loginModal(Request $request){
         $this->validateLogin($request);
         if (method_exists($this, 'hasTooManyLoginAttempts') &&
             $this->hasTooManyLoginAttempts($request)) {
@@ -110,5 +111,22 @@ class ClientLoginController extends Controller
         $this->incrementLoginAttempts($request);
 
         return $this->sendFailedLoginResponse($request);
+    }
+
+    public function loginWithFacebook(Request $request){
+        $this->validate($request,['email'=>'required|email','name'=>'required']);
+        $client=Client::where('email',$request->email)->first();
+        if(!$client){
+            $client=new Client();
+            $client->email=$request->email;
+            $client->name=$request->name;
+            $client->password=Str::random(10);
+            $client->from_facebook=true;
+            $client->markEmailAsVerified();
+            $client->save();
+        }
+        auth('client')->login($client);
+        return response()->json('connected',200);
+
     }
 }

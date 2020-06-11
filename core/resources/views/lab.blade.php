@@ -65,7 +65,6 @@
     }
 
     function login() {
-        alert('ok')
        FB.login(function (response) {
            FB.api('/me?fields=id,name,email', function(res) {
                console.log('logged',res)

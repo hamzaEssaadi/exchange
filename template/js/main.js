@@ -4,7 +4,7 @@ var hambergerMenu=document.getElementById('hamberger-menu');
 
 overlay.onclick=function(){
     overlay.style.display='none';
-    sideMenu.style.left='-500px'
+    sideMenu.style.left='-100%'
 };
 
 hambergerMenu.onclick=function(){

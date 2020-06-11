@@ -14,11 +14,11 @@
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-//Route::get('/', function () {
-//    return view('client.webSite.layout');
-//    return view('welcome');
-//    return view('lab');
-//});
+Route::get('/lab', function () {
+    return view('lab');
+    return view('client.webSite.layout');
+    return view('welcome');
+});
 
 Route::get('admin', function () {
     return view('app');
@@ -47,6 +47,7 @@ middleware('client.emails.verified');
 
 Route::get('/login', 'Auth\ClientLoginController@showLoginForm')->name('client.login');
 Route::post('/login-modal', 'Auth\ClientLoginController@loginModal')->name('client.login.submit.modal');
+Route::post('/login-modal-facebook', 'Auth\ClientLoginController@loginWithFacebook')->name('client.login.submit.modal-facebook');
 Route::post('/login', 'Auth\ClientLoginController@login')->name('client.login.submit');
 Route::post('/logout', 'Auth\ClientLoginController@logout')->name('client.logout');
 

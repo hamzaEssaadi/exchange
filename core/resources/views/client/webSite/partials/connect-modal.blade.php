@@ -26,7 +26,7 @@
             <p> Pas encore inscrit? <a href=""><b>S'inscrire gratuitement.</b></a></p>
         </div>
 
-        <div class="fb-btn" href="">
+        <div class="fb-btn" href="" onclick="loginWithFacebook()">
             <i class="fab fa-facebook fa-2x"></i>
             <b>Continuer avec Facebook</b>
         </div>
@@ -34,9 +34,8 @@
         <span class="close">&times;</span>
     </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/4.3.0/jquery.form.min.js" integrity="sha384-qlmct0AOBiA2VPZkMY3+2WqkHtIQ9lSdAsAn5RUJD/3vA5MKDgSGcdmIv4ycVxyn" crossorigin="anonymous"></script>
 <script>
-    function login(e) {
+    function login() {
         var form=$('#login-form');
         var actionURL = form.attr("action");
         var email=$('#email').val();
@@ -71,7 +70,90 @@
                 else
                     passwordError.html('');
             }
+        });
+    }
 
+    window.fbAsyncInit = function() {
+        FB.init({
+            appId      : '2510020932661572',
+            cookie     : true,                     // Enable cookies to allow the server to access the session.
+            xfbml      : true,                     // Parse social plugins on this webpage.
+            version    : 'v7.0'           // Use this Graph API version for this call.
+        });
+
+
+        FB.getLoginStatus(function(response) {   // Called after the JS SDK has been initialized.
+            statusChangeCallback(response);        // Returns the login status.
+        });
+    };
+
+
+    (function(d, s, id) {                      // Load the SDK asynchronously
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s); js.id = id;
+        js.src = "https://connect.facebook.net/en_US/sdk.js";
+        fjs.parentNode.insertBefore(js, fjs);
+    }(document, 'script', 'facebook-jssdk'));
+
+    function statusChangeCallback(response) {  // Called with the results from FB.getLoginStatus().
+                                                // The current login status of the person.
+        if (response.status === 'connected') {   // Logged into your webpage and Facebook.
+        } else {                                 // Not logged into your webpage or we are unable to tell.
+
+        }
+    }
+
+    // function checkLoginState() {               // Called when a person is finished with the Login Button.
+    //     FB.getLoginStatus(function(response) {   // See the onlogin handler
+    //         FB.api('/me?fields=id,name,email', function(res) {
+    //             console.log('ici',res)
+    //         })
+    //     });
+    // }
+    function logoutFromFacebook(){
+        FB.logout();
+    }
+
+    function loginWithFacebook() {
+        FB.getLoginStatus(function (response) {
+            //Check the current status of the user
+            if(response.status==='connected'){
+                FB.api('/me?fields=id,name,email', function(res) {
+                    this.performLoginFacebook(res.email,res.name);
+
+                })
+            }
+            else{
+                FB.login(function (response) {
+                    FB.api('/me?fields=id,name,email', function(res) {
+                        this.performLoginFacebook(res.email,res.name);
+                    })
+                });
+            }
+        });
+    }
+
+    function performLoginFacebook(email,name) {
+        $.ajax({
+            method:'post',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            dataType:'json',
+            url: '{{route('client.login.submit.modal-facebook')}}',
+            data:{
+                'email':email,
+                'name':name
+            },
+            cache: false,
+            success: function(result){
+                window.location.href=removeChar(window.location.href,'#');
+            },
+            error: function(error) {
+            }
         });
     }
 

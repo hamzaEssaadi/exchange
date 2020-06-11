@@ -1,6 +1,6 @@
 
 .modal-content .input-control{
-    padding: .8rem;
+    padding: .6rem;
     padding-left: 0.5rem;
     width: 100%;
     margin-top: .5rem;
@@ -110,12 +110,12 @@
 .modal-content form .input-group:last-child #connect-btn{
     border: none;
     background-color:#07BB9C ;
-    padding: .7rem;
+    padding: .5rem;
     width: 100%;
     color: white;
     font-weight: 400;
     cursor: pointer;
-   
+    height: 40px;
     border-radius: 5px;
 }
 
@@ -135,11 +135,12 @@
     
     width: 84%;
     margin: auto;
-    padding: .7rem;
-    display: block;
+    padding: .5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     background-color: #1877F2;
     color: white;
-    font-weight: bold;
     font-weight: 400;
     border: none;
     position: relative;
@@ -153,9 +154,7 @@
 }
 
 .modal-content .fb-btn i{
-    position: absolute;
-    left: 15px;
-    margin: -2px 0;
+    margin-right: 5px;
 }
 .close{
     right: 10px;
@@ -166,6 +165,9 @@
 }
 
 @media screen and (max-width:760px){
+    .modal-content .input-control{
+        padding: .8rem;
+    }
     .modal{
         padding-top: 0;
         z-index: 20;

@@ -65,7 +65,7 @@
                 <img src="{{asset('template/img/statistics/p72.svg')}}" alt="">
                 <p>Des objets et annonces sont échangés en moins de 3 jours</p>
             </div>
-            <img src="img/Line 8.svg" alt="">
+            <img src="{{asset('template/img/Line 8.svg')}}" alt="">
             <div class="right">
                 <img src="{{asset('template/img/statistics/p92.svg')}}" alt="">
                 <p>De nos utilisateurs sont satisfaits</p>

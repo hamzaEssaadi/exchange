@@ -65,7 +65,7 @@ header .container .top-header .side-menu{
     opacity: 1;
     position: fixed;
     z-index: 3;
-    left: -500px;
+    left: -100%;
     top: 0;
     bottom: 0;
     transition: left .3s ease-in-out;
