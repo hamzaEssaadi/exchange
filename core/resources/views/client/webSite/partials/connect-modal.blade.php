@@ -23,7 +23,7 @@
             </div>
         </form>
         <div class="register">
-            <p> Pas encore inscrit? <a href=""><b>S'inscrire gratuitement.</b></a></p>
+            <p> Pas encore inscrit? <a href="{{route('clients.register')}}"><b>S'inscrire gratuitement.</b></a></p>
         </div>
 
         <div class="fb-btn" href="" onclick="loginWithFacebook()">

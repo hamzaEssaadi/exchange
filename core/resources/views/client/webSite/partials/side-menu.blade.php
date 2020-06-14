@@ -3,7 +3,17 @@
 <div class="side-menu">
     <img src="{{asset('template/img/logo-large.png')}}" alt="">
     <div class="container">
-        <h1>Bonjour, Hamza</h1>
+        @php
+           $logged=false;
+        @endphp
+        @auth('client')
+            @php
+            $logged=true;
+            $user=auth()->guard('client')->user();
+            $name=ucfirst(explode(' ',$user->name)[0]);
+            @endphp
+        @endauth
+        <h1>Bonjour, {{$logged?$name:''}}</h1>
         <!-- when user is offline  -->
         @guest('client')
         <h4>

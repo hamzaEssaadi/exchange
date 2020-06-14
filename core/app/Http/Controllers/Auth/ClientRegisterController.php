@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\City;
 use App\Client;
 use App\User;
 use App\Http\Controllers\Controller;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Foundation\Auth\RegistersUsers;
 
@@ -45,6 +47,8 @@ class ClientRegisterController extends Controller
 
     public function showRegistrationForm()
     {
+        $cities=City::orderBy('name')->get();
+        return view('client.webSite.sign-up',compact('cities'));
         return view('client.auth.register');
     }
 
@@ -52,11 +56,11 @@ class ClientRegisterController extends Controller
     {
         $this->validator($request->all())->validate();
 
-        event(new Registered($user = $this->create($request->all())));
+        event(new Registered($client = $this->create($request->all())));
 
-        $this->guard()->login($user);
+        $this->guard()->login($client);
 
-        return $this->registered($request, $user)
+        return $this->registered($request, $client)
             ?: redirect($this->redirectPath());
     }
 
@@ -76,8 +80,10 @@ class ClientRegisterController extends Controller
     {
         return Validator::make($data, [
             'name' => 'required|max:255',
-            'email' => 'required|email|max:255|unique:users',
+            'email' => 'required|email|max:255|unique:clients|confirmed',
             'password' => 'required|min:6|confirmed',
+            'tel'=>'required|min:10|max:10|regex:/^[0-9]+$/',
+            'city'=>'required|exists:cities,id'
         ]);
     }
 
@@ -85,17 +91,19 @@ class ClientRegisterController extends Controller
      * Create a new user instance after a valid registration.
      *
      * @param  array  $data
-     * @return User
+     * @return Client
      */
     protected function create(array $data)
     {
-        return Client::create([
-            'name' => $data['name'],
-            'email' => $data['email'],
-            'password' => bcrypt($data['password']),
-            'city'=>'casa',
-            'tel'=>'06343432343'
-        ]);
+        $client=new Client();
+        $client->name=$data['name'];
+        $client->email=$data['email'];
+        $client->password=Hash::make($data['password']);
+        $client->city=$data['city'];
+        $client->address=$data['address'];
+        $client->tel=$data['tel'];
+        $client->save();
+        return $client;
     }
 
     protected function registered(Request $request, $user)

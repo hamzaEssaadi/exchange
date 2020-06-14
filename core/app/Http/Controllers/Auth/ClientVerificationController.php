@@ -7,6 +7,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Foundation\Auth\VerifiesEmails;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ClientVerificationController extends Controller
 {
@@ -28,7 +29,7 @@ class ClientVerificationController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = '/home';
+    protected $redirectTo = '/';
 
     /**
      * Create a new controller instance.
@@ -37,7 +38,7 @@ class ClientVerificationController extends Controller
      */
     public function __construct()
     {
-        $this->middleware('auth:client');
+        $this->middleware('auth:client')->except('verify');
         $this->middleware('signed')->only('verify');
         $this->middleware('throttle:6,1')->only('verify', 'resend');
     }
@@ -51,16 +52,17 @@ class ClientVerificationController extends Controller
 
     public function verify(Request $request)
     {
-        if ($request->route('id') != $request->user()->getKey()) {
+        if (! $this->guard()->onceUsingId($request->route('id'))) {
             throw new AuthorizationException;
         }
 
-        if ($request->user()->hasVerifiedEmail()) {
+        $user = $this->guard()->user();
+        if ($user->hasVerifiedEmail()) {
             return redirect($this->redirectPath());
         }
 
-        if ($request->user()->markEmailAsVerified()) {
-            event(new Verified($request->user()));
+        if ($user->markEmailAsVerified()) {
+            event(new Verified($user));
         }
 
         return redirect($this->redirectPath())->with('verified', true);
@@ -75,6 +77,11 @@ class ClientVerificationController extends Controller
         $request->user()->sendEmailVerificationNotification();
 
         return back()->with('resent', true);
+    }
+
+    protected function guard()
+    {
+        return Auth::guard('client');
     }
 
 

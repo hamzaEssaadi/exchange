@@ -47,11 +47,15 @@ class ClientVerifyEmail extends Notification
             return call_user_func(static::$toMailCallback, $notifiable, $verificationUrl);
         }
 
-        return (new MailMessage)
-            ->subject(Lang::getFromJson('Verify Email Address'))
-            ->line(Lang::getFromJson('Please click the button below to verify your email address.'))
-            ->action(Lang::getFromJson('Verify Email Address'), $verificationUrl)
-            ->line(Lang::getFromJson('If you did not create an account, no further action is required.'));
+        return (new MailMessage)->markdown('client.mail.email-verify',[
+                'text'=>'Veuillez cliquer sur le link ci-dessous pour vérifier votre adresse e-mail.',
+                'action'=>$verificationUrl,
+                ])
+                ->subject(Lang::getFromJson('Vérifier l\'adresse e-mail'));
+//            ->line(Lang::getFromJson('Veuillez cliquer sur le bouton ci-dessous pour vérifier votre adresse e-mail.'))
+//            ->action(Lang::getFromJson('Vérifier l\'adresse e-mail'), $verificationUrl)
+//            ->line(Lang::getFromJson('Si vous n\'avez pas créé de compte, aucune autre action n\'est requise.'))
+
     }
 
     /**
