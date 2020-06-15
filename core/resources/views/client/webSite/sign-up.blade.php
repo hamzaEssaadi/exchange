@@ -50,8 +50,8 @@
                          <textarea class="form-input" id="address" name="address" placeholder="Saisir votre adresse">{{old('address')}}</textarea>
                      </div>
                      <div class="form-group">
-                         <label for="email">Email: *</label>
-                         <input type="text" value="{{old('email')}}" name="email" placeholder="nom@mail.com" id="email" class="form-input @error('email') form-input-error @enderror ">
+                         <label for="email-register-page">Email: *</label>
+                         <input type="email" value="{{old('email')}}" name="email" placeholder="nom@mail.com" id="email-register-page" class="form-input @error('email') form-input-error @enderror ">
                          @error('email')
                          <span class="error">{{$message}}</span>
                          @enderror
@@ -61,14 +61,14 @@
                          <input type="text"  name="email_confirmation" placeholder="Confirmez votre e-mail" id="email_confirmation" class="form-input">
                      </div>
                      <div class="form-group">
-                         <label for="password">Mot de pass: *</label>
-                         <input type="password"  name="password" placeholder="Saisir un mot de pass" id="password" class="form-input @error('password') form-input-error @enderror ">
+                         <label for="password-register-page">Mot de pass: *</label>
+                         <input type="password"  name="password" placeholder="Saisir un mot de pass" id="password-register-page" class="form-input @error('password') form-input-error @enderror ">
                          @error('password')
                          <span class="error">{{$message}}</span>
                          @enderror
                      </div>
                      <div class="form-group">
-                         <label for="password_confirmation ">Confirmez le mot pass: *</label>
+                         <label for="password_confirmation">Confirmez le mot pass: *</label>
                          <input type="password"  name="password_confirmation" placeholder="Confirmez le mot pass" id="password_confirmation" class="form-input">
                      </div>
                      <div class="form-group">
@@ -81,5 +81,8 @@
  </div>
 @stop
 @section('scripts')
+    <script>
+        var route='{{route('client.register.facebook')}}';
+    </script>
 <script src="{{asset('template/js/sign-up.js')}}"></script>
 @stop

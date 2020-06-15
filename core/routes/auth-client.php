@@ -17,6 +17,7 @@ Route::get('/password/reset/{token}', 'Auth\ClientResetPasswordController@showRe
 // Register client
 Route::get('/register', 'Auth\ClientRegisterController@showRegistrationForm')->name('clients.register');
 Route::post('/register', 'Auth\ClientRegisterController@register')->name('client.register');
+Route::post('/register-facebook', 'Auth\ClientRegisterController@registerWithFacebook')->name('client.register.facebook');
 // Email verify
 Route::get('email/resend', 'Auth\ClientVerificationController@resend')->name('client.verification.resend');
 Route::get('email/verify', 'Auth\ClientVerificationController@show')->name('client.verification.notice');

@@ -110,4 +110,23 @@ class ClientRegisterController extends Controller
     {
 
     }
+
+    protected function registerWithFacebook(Request $request){
+        $this->validate($request,[
+            'name'=>'required',
+            'email'=>'required|email'
+        ]);
+        $client=Client::where('email',$request->email)->first();
+        if(!$client){
+            $client=new Client();
+            $client->password=bcrypt(123456);
+            $client->name=$request->name;
+            $client->email=$request->email;
+            $client->from_facebook=true;
+            $client->save();
+            event(new Registered($client));
+        }
+        $this->guard()->login($client);
+        return response()->json('registered',200);
+    }
 }

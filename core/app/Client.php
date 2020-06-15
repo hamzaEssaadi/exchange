@@ -12,7 +12,7 @@ class Client extends Authenticatable implements MustVerifyEmail
 {
     use Notifiable;
 
-    protected $fillable=['name','email','password','city','tel'];
+    protected $fillable = ['name', 'email', 'password', 'city', 'tel'];
 
     public function sendPasswordResetNotification($token)
     {
@@ -21,7 +21,8 @@ class Client extends Authenticatable implements MustVerifyEmail
 
     public function sendEmailVerificationNotification()
     {
-        $this->notify(new Notifications\ClientVerifyEmail());
+        if (!$this->from_facebook)
+            $this->notify(new Notifications\ClientVerifyEmail());
     }
 
 }

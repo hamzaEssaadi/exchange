@@ -1,0 +1,185 @@
+header::before{
+    content: none;
+}
+/*Tools */
+.form-input{
+    padding: 0.6rem;
+    padding-left: 0.5rem;
+    margin-top: .5rem;
+    border: .5px solid #37373733;
+    border-radius: 5px;
+}
+
+
+.card{
+    background: #49525e0f;
+    padding: 1rem 1rem;
+    margin: .5rem;
+}
+
+/**************************************************************************/
+
+
+.content{
+    margin-top: 2rem;
+}
+.content .container{
+}
+
+.content .container .register-form .title{
+    position: relative;
+}
+.content .container .register-form .title:before{
+    content: '';
+    height: 8px;
+    background-image: linear-gradient(to right ,#1844FC,#07BB9C);
+    z-index: -11;
+    position: absolute;
+    top: -7px;
+    width: 100%;
+    left: 0;
+   border-top-left-radius: 15px;
+   border-top-right-radius: 15px;
+}
+.content .container .register-form .title{
+    text-align: center;
+}
+.content .container .register-form .title h1{
+    font-weight: 300;
+    font-size: 30px;
+    text-align: center;
+}
+.content .container .register-form .title p{
+    font-weight: 500;
+}
+.content .container .register-form .body{
+    padding-top: .1rem;
+}
+.content .container .register-form .body .fb-btn{
+    width: 300px;
+    margin: auto;
+    padding: .5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #1877F2;
+    color: white;
+    font-weight: 400;
+    border: none;
+    position: relative;
+    font-size: 12px;
+    text-align: center;
+    margin-bottom: 1.2rem;
+    margin-top: .8rem;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.content .container .register-form .body .fb-btn i{
+    margin-right: 5px;
+}
+.content .container .register-form .body h4{
+    font-weight: 200;
+    text-align: center;
+}
+.content .container .register-form form{
+    margin: auto;
+}
+.content .container .register-form form .form-group{
+    margin: auto;
+    width: min-content;
+    margin-top: .5rem;
+}
+.content .container .register-form form .form-group label{
+    display: block;
+}
+.content .container .register-form form .form-group input,
+.content .container .register-form form .form-group select,
+.content .container .register-form form .form-group textarea{
+    width: 435px;
+    max-width: 435px;
+    min-width: 435px;
+    font-size: 15px;
+}
+.content .container .register-form form .form-group input::placeholder,
+.content .container .register-form form .form-group select::placeholder,
+.content .container .register-form form .form-group textarea::placeholder{
+    color: #9d9d9d;
+}
+.content .container .register-form form .form-group input:focus,
+.content .container .register-form form .form-group select:focus,
+.content .container .register-form form .form-group textarea:focus{
+    outline-color: #1844FC;
+}
+
+
+
+.content .container .register-form form .form-group input[name="email"]{
+    background: url('../../img/icons/Icon zocial-email.svg') no-repeat scroll 10px;
+    padding-left: 43px;
+    background-size: 24px;
+    background-color: white;
+}
+.content .container .register-form form .form-group input[name="name"]{
+    background: url('../../img/icons/user-icon.svg') no-repeat scroll 10px;
+    padding-left: 43px;
+    background-size: 24px;
+    background-color: white;
+}
+.content .container .register-form form .form-group input[name="tel"]{
+    background: url('../../img/icons/phone-icon.svg') no-repeat scroll 10px;
+    padding-left: 43px;
+    background-size: 24px;
+    background-color: white;
+}
+.content .container .register-form form .form-group input[name="email"]{
+    background: url('../../img/icons/Icon zocial-email.svg') no-repeat scroll 10px;
+    padding-left: 43px;
+    background-size: 24px;
+    background-color: white;
+}
+.content .container .register-form form .form-group input[name="email_confirmation"]{
+    background: url('../../img/icons/Icon zocial-email.svg') no-repeat scroll 10px;
+    padding-left: 43px;
+    background-size: 24px;
+    background-color: white;
+}
+.content .container .register-form form .form-group input[name="password"]{
+    background: url('../../img/icons/Icon awesome-lock.svg') no-repeat scroll 10px;
+    padding-left: 43px;
+    background-size: 20px;
+    background-color: white;
+}
+.content .container .register-form form .form-group input[name="password_confirmation"]{
+    background: url('../../img/icons/Icon awesome-lock.svg') no-repeat scroll 10px;
+    padding-left: 43px;
+    background-size: 20px;
+    background-color: white;
+}
+
+#btn-create{
+    margin-top: 1rem;
+    border: none;
+    width: 435px;
+    color: white;
+    padding: .5rem 2rem;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 2rem;
+    cursor: pointer;
+}
+
+@media screen and (max-width: 760px) {
+    .content .container .register-form form .form-group input,
+    .content .container .register-form form .form-group select,
+    .content .container .register-form form .form-group textarea{
+        width: 292px;
+        max-width: unset;
+        min-width: unset;
+        font-size: 15px;
+    }
+    #btn-create{
+        width: 292px;
+    }
+
+}
+

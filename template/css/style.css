@@ -19,10 +19,20 @@ ul{
 }
 
 /* Tools */
-.error-text{
+.error-text {
     font-size: 13px;
     color: red;
 }
+
+.form-input-error{
+    border-color: red;
+}
+
+.error{
+    color: red;
+    font-size: 13px;
+}
+
 
 .container{
     max-width: 1000px;
