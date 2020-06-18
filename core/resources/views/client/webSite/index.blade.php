@@ -2,6 +2,13 @@
 @section('search-bar')
     @include('client.webSite.partials.search-bar')
 @endsection
+@section('styles')
+<style>
+    #top-categories .container .categories .category-item.games{
+        padding-top: 1.5rem;
+    }
+</style>
+@endsection
 @section('content')
     <!-- Mobile tags -->
     <div class="mobile-devider">
@@ -10,7 +17,7 @@
         <div class="line"></div>
     </div>
     <div class="mobile-container">
-        <a href="" class="add-post-main-page-mobile">déposer une annonce</a>
+        <a href="{{route('advert.create')}}" class="add-post-main-page-mobile">déposer une annonce</a>
     </div>
 
 
@@ -35,7 +42,7 @@
                     <a href="" class="btn btn-transparent">Voire</a>
                 </div>
                 <div class="category-item games">
-                    <img src="{{asset('template/img/categories/icons8_real_estate_100px_1.png')}}" alt="">
+                    <img src="{{asset('template/img/categories/miu.svg')}}" alt="">
                     <h3><a href="" class="category-link">JEUX</a></h3>
                     <a href="" class="btn btn-transparent">Voire</a>
                 </div>
@@ -50,7 +57,7 @@
                 <h3>Trouvez vos échanges</h3>
                 <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eaque laborum quia minima nihil itaque
                     consequuntur rem eligendi iure, commodi ea!</p>
-                <a id="post-add-btn" href="#"> <i class="fas fa-plus-square"></i> Déposer une annonce</a>
+                <a id="post-add-btn" href="{{route('advert.create')}}"> <i class="fas fa-plus-square"></i> Déposer une annonce</a>
             </div>
             <div class="video">
                 <iframe width="420" height="315" src="https://www.youtube.com/embed/tgbNymZ7vqY">
@@ -106,7 +113,7 @@
     </section>
 
     <section id="explore">
-        <img src="{{asset('template/img/cat-images.svg')}}" alt="">
+        <img src="{{asset('template/img/categories_image.svg')}}" alt="">
         <h2>Explorez <br>Les Nouvelles Sections</h2>
     </section>
 

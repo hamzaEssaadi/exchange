@@ -49,4 +49,8 @@ class CategoryController extends Controller
         $category->delete();
         return response()->json('deleted',200);
     }
+
+    function get(Category $category){
+        return response()->json(new CategoryResource($category),200);
+    }
 }

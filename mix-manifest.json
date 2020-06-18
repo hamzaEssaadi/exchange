@@ -1,4 +1,6 @@
 {
     "/js/app.js": "/js/app.js",
-    "/css/app.css": "/css/app.css"
+    "/css/app.css": "/css/app.css",
+    "/template/css/pages/stepper.css": "/template/css/pages/stepper.css",
+    "/template/js/pages/stepper.js": "/template/js/pages/stepper.js"
 }

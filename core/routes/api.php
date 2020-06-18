@@ -47,4 +47,5 @@ Route::prefix('categories')
     Route::put('/{category}','Admin\CategoryController@update');
     Route::get('/{category}/children','Admin\CategoryController@children');
     Route::delete('/{category}','Admin\CategoryController@destroy');
+    Route::get('/{category}','Admin\CategoryController@get');
 });

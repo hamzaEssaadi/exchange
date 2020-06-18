@@ -19,7 +19,7 @@ class CreateAdvertsTable extends Migration
             $table->text('description');
             $table->double('amount_start');
             $table->double('amount_end');
-            $table->string('exchange_with');
+            $table->string('exchange_with')->nullable();
             $table->integer('category_id');
             $table->integer('client_id');
             $table->timestamps();

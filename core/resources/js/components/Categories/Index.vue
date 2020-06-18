@@ -47,12 +47,13 @@
                                 <li class="list-group-item" v-for="(category,index) in categories">
                                     {{category.label}}
                                     <button class="btn btn-primary btn-xs">{{category.categories_count}}</button>
-                                    <span :style="{visibility:category.deletable?'unset':'hidden'}"
+                                    <span :style="{visibility:category.deletable?'visible':'hidden'}"
                                           class="fa fa-trash pull-right"
                                           @click="confirm(category)"
                                           style="color: red"></span>
                                     <span class="fa fa-edit pull-right" @click="edit(category,index)"
-                                          style="color: #0a568c"></span>
+                                                                                   style="color: #0a568c"></span>
+
                                 </li>
                             </ul>
                         </div>
@@ -146,7 +147,7 @@
                 this.categories = res.data;
             }).catch(error => {
                 toastr.error(error)
-            }).then(() => this.$loading(false))
+            }).then(() => this.$loading(false));
         }
     }
 </script>

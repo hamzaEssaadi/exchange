@@ -81,6 +81,7 @@
                     this.items.unshift(res.data);
                     this.item = {};
                     this.category.categories_count++;
+                    this.category.deletable=false;
                     toastr.success('La catégorie a été ajoutée avec succès');
                 }).catch(error => toastr.error(error)).then(() => this.$loading(false));
             },
@@ -110,6 +111,11 @@
                         axios.delete('/api/categories/' + item.id).then(() => {
                             this.items.splice(this.items.indexOf(item), 1);
                             this.category.categories_count--;
+                           if (this.category.categories_count === 0) {
+                                axios.get(`/api/categories/${this.category.id}`).then(res => {
+                                    this.category.deletable=res.data;
+                                }).catch(error => toastr.error(error));
+                            }
                             this.cancel();
                             toastr.success('la catégorie a été supprimée avec succès');
                         }).catch((error) => toastr.error(error)).then(() => this.$loading(false));

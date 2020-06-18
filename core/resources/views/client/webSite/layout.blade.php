@@ -51,7 +51,7 @@
                 @endauth
                 {{--                End user connected--}}
                 <img id="hamberger-menu" src="{{asset('template/img/icons/Icon feather-menu.svg')}}" alt="">
-                <a id="post-add-btn" href=""> <i class="fas fa-plus-square"></i><span>Déposer une
+                <a id="post-add-btn" href="{{route('advert.create')}}"> <i class="fas fa-plus-square"></i><span>Déposer une
                             annonce</span></a>
             </div>
             <!-- Side Menu ********************************************************* -->

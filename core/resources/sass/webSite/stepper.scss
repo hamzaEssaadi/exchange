@@ -1,0 +1,172 @@
+.container{
+  margin-top: 2rem;
+}
+
+/* Tools */
+
+.form-input{
+  padding: .5rem;
+  width: 85%;
+  margin-top: .5rem;
+  border: .5px solid lightgray;
+  border-radius: 5px;}
+
+.form-group {
+  width: 400px;
+  margin: auto;
+  margin-bottom: 14px;
+}
+.form-group label{
+  font-size: 15px;
+  display: block;
+}
+.required:before{
+  content: '* ';
+  color: red;
+}
+form {
+  text-align: left;
+  padding-bottom: 3rem;
+}
+.btn {
+  background-color: #1844FC;
+  padding: .5rem 1.5rem;
+  color: white;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-white{
+  background-color: lightgray;
+  color: black;
+}
+
+/* End Tools */
+
+.container .stepper {
+  margin: auto;
+  text-align: center;
+  font-size: 28px;
+}
+
+.container .stepper .header{
+
+  padding: 3rem;
+  display: flex;
+  justify-content: space-between;
+
+  border-top-left-radius: 50px;
+  border-top-right-radius: 50px;
+  background-image: linear-gradient(to right,#1844FC,#0FDEBA);
+
+}
+
+.container .stepper .header .step-icon{
+  margin: 0 1rem;
+  z-index: 10;
+  position: relative;
+}
+
+.container .stepper .header .step-icon span{
+  display: block;
+}
+
+
+
+.container .stepper .header .step-icon:last-child .step-count::after{
+
+  content: none;
+
+}
+
+
+.container .stepper .header .step-icon .step-count{
+  background-color: #F7F8FB;
+  color: #2650FF;
+  width: 50px;
+  height: 50px;
+  line-height: 50px;
+  margin: auto;
+  border-radius: 50%;
+  margin-bottom: 10px;
+
+}
+
+
+.container .stepper .header .step-icon.active  .step-count{
+  background-color: #0FDEBA;
+  color: #F7F8FB;
+}
+
+.container .stepper .header .step-icon.active  .step-title{
+  color:#0FDEBA ;
+}
+.container .stepper .header .step-icon.active:last-child  .step-title{
+  color:yellow ;
+}
+
+
+
+.container .stepper .header .step-icon .step-title{
+  color: #F7F8FB;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+
+.container .stepper .header .step-icon .step-count::after{
+  content: "";
+  width: 100%;
+  border: 2px solid #F7F8FB;
+  position: absolute;
+  margin-top: 1.3rem;
+  z-index: -1;
+}
+
+.container .stepper .header .step-icon .step-count::before{
+  content: "";
+  width: 100%;
+  border: 2px solid #F7F8FB;
+  position: absolute;
+  margin-top: 1.3rem;
+  left: -50%;
+  z-index: -1;
+}
+.container .stepper .header .step-icon:first-child .step-count::before{
+  content: none;
+}
+
+.container .stepper .body{
+  background-color: #F7F8FB;
+}
+
+.step-body {
+  position: relative;
+
+}
+
+p{
+  font-size: 1rem;
+  padding-bottom: 4rem;
+}
+
+
+.next {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+}
+
+.prev{
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+}
+
+
+
+
+
+

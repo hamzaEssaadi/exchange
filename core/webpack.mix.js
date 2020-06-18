@@ -13,4 +13,6 @@ const mix = require('laravel-mix');
 
 mix.setPublicPath('../');
 mix.js('resources/js/app.js', 'js')
-    .sass('resources/sass/app.scss', 'css');
+    .sass('resources/sass/app.scss', 'css').
+js('resources/js/webSite/Ads/stepper.js','template/js/pages').
+    sass('resources/sass/webSite/stepper.scss','template/css/pages');

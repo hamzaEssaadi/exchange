@@ -48,6 +48,12 @@ middleware('client.emails.verified');
 //Index
 Route::get('/','IndexController@index');
 
+//create Advert
+Route::get('/create-ad','AdvertController@create')->name('advert.create');
+Route::get('/categories','AdvertController@categories');
+Route::get('/cities','AdvertController@cities');
+Route::post('/step1','AdvertController@step1');
+
 
 
 

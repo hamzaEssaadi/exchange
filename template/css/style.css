@@ -23,6 +23,11 @@ ul{
     font-size: 13px;
     color: red;
 }
+#next {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+}
 
 .form-input-error{
     border-color: red;
