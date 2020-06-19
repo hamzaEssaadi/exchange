@@ -1,6 +1,14 @@
 .container{
   margin-top: 2rem;
 }
+.stepper{
+  box-shadow: 4px 4px 7px lightgray;
+  border-top-left-radius: 50px;
+  border-top-right-radius: 50px;
+}
+.stepper .header div{
+  flex: 1;
+}
 
 /* Tools */
 

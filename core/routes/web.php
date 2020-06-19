@@ -53,6 +53,7 @@ Route::get('/create-ad','AdvertController@create')->name('advert.create');
 Route::get('/categories','AdvertController@categories');
 Route::get('/cities','AdvertController@cities');
 Route::post('/step1','AdvertController@step1');
+Route::post('/step2','AdvertController@step2');
 
 
 

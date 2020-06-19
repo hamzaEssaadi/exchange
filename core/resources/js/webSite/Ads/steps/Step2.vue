@@ -7,24 +7,30 @@
         <form action="">
             <div class="form-group">
                 <label for="title" class="required">Titre de l'annonce</label>
-                <input type="text" class="form-input" name="title" id="title">
+                <input type="text" class="form-input" v-model="title" name="title" id="title">
+                <has-error class="error-text" :form="form" field="title"></has-error>
             </div>
             <div class="form-group">
-                <label for="exchange_width" >Que voulez-vous à la place?</label>
-                <input type="text" class="form-input" id="exchange_width" name="exchange_width">
+                <label for="exchange_width">Que voulez-vous à la place?</label>
+                <input type="text" v-model="exchange_width" class="form-input" id="exchange_width" name="exchange_width">
             </div>
-            <div class="form-group">
-                <label for="description" class="required" >Description de votre annonce</label>
-                <textarea style="resize: vertical"  rows="10" type="text" class="form-input" id="description" name="description"></textarea>
+            <div class="form-group" style="display: flex;flex-direction: column">
+                <label for="description" class="required">Description de l'annonce</label>
+                <textarea  v-model="description" style="resize: vertical" rows="10" type="text" class="form-input" id="description"
+                          name="description"></textarea>
+                <has-error class="error-text" :form="form" field="description"></has-error>
             </div>
             <div class="price">
                 <div class="form-group">
                     <label for="min" class="required">Le prix minimum de votre pièce (DH)</label>
-                    <input type="number" placeholder="0" class="form-input" id="min" name="min">
+                    <input type="number" v-model="min" placeholder="0" class="form-input" id="min" name="min">
+                    <has-error  class="error-text" :form="form" field="min"></has-error>
                 </div>
                 <div class="form-group">
                     <label for="max" class="required">Le prix maximum de votre pièce (DH)</label>
-                    <input type="number"  placeholder="0" class="form-input" id="max" name="max">
+                    <input type="number" v-model="max" placeholder="0" class="form-input" id="max" name="max">
+                    <has-error class="error-text" :form="form" field="max"></has-error>
+
                 </div>
             </div>
 
@@ -36,34 +42,54 @@
 </template>
 
 <script>
+
+    import {Form, HasError} from 'vform' ;
     export default {
+        components:{Form,HasError},
         data() {
             return {
-                pass: false,
-                name2: ''
+                title: '',
+                exchange_width: '',
+                min:0,
+                max:0,
+                description:'',
+                form:new Form()
             }
         },
         methods: {
             validation() {
-                if (!this.pass) {
-                    alert('validation has beenn failed')
-                } else {
-                    window.EventBus.$emit('step-pass');
-                }
+                this.form.title=this.title;
+                this.form.exchange_width=this.exchange_width;
+                this.form.min=this.min;
+                this.form.max=this.max;
+                this.form.description=this.description;
+                this.form.post('/step2').then(res=>{
+                    EventBus.$emit('step-pass',{
+                        step:2,
+                        data:{
+                            title:this.title,
+                            description:this.description,
+                            min:this.min,
+                            max:this.max,
+                            exchange_width: this.exchange_width
+                        }
+                    })
+                }).catch(error=>console.log(error))
             },
             back() {
                 window.EventBus.$emit('step-back');
             }
         },
         computed: {
-            isValid() {
-                return this.pass;
-            }
+
         }
     }
 </script>
 
 <style scoped>
+    .error-text{
+        clear: both;
+    }
     form {
         margin-top: 2rem;
         display: grid;
@@ -77,17 +103,20 @@
         float: left;
     }
 
-    .price{
+    .price {
         display: flex;
         flex-direction: column;
         justify-content: flex-start;
     }
 
-    .form-group{
+    .form-group {
         margin: 0;
     }
 
-    form  .form-group{
+    form .form-group {
         margin-bottom: .4rem;
+
     }
+
+
 </style>

@@ -1,23 +1,27 @@
 <template>
-        <div class="container">
-            <div class="stepper">
-                <div class="header">
-                    <div class="step-icon" :class="{'active':currentStep==1}"><span class="step-count">1</span><span class="step-title">Commencez par
+    <div class="container">
+        <div class="stepper">
+            <div class="header">
+                <div class="step-icon" :class="{'active':currentStep==1}"><span class="step-count">1</span><span
+                        class="step-title">Commencez par
                         l’essentiel</span></div>
-                    <div class="step-icon" :class="{'active':currentStep==2}"><span class="step-count">2</span><span class="step-title">Décrivez-nous votre annonce</span></div>
-                    <div class="step-icon" :class="{'active':currentStep==3}"><span class="step-count">3</span><span class="step-title">Photos
+                <div class="step-icon" :class="{'active':currentStep==2}"><span class="step-count">2</span><span
+                        class="step-title">Décrivez-nous votre annonce</span></div>
+                <div class="step-icon" :class="{'active':currentStep==3}"><span class="step-count">3</span><span
+                        class="step-title">Photos
                         l’essentiel</span></div>
-                    <div class="step-icon" :class="{'active':currentStep==4}"><span class="step-count">4</span><span class="step-title">Vos informations</span></div>
-                </div>
-                <div class="body">
-                    <!-- <step1 v-if="currentStep==1"></step1>
-                    <step2 v-if="currentStep==2"></step2> -->
-                    <keep-alive>
-                        <component :is="steps[currentStep-1]"></component>
-                    </keep-alive>
-                </div>
+                <div class="step-icon" :class="{'active':currentStep==4}"><span class="step-count">4</span><span
+                        class="step-title">Vos informations</span></div>
+            </div>
+            <div class="body">
+                <!-- <step1 v-if="currentStep==1"></step1>
+                <step2 v-if="currentStep==2"></step2> -->
+                <keep-alive>
+                    <component :is="steps[currentStep-1]"></component>
+                </keep-alive>
             </div>
         </div>
+    </div>
 </template>
 
 <script>
@@ -30,29 +34,41 @@
     export default {
         name: 'Stepper',
         components: {
-            Step1,Step2,Step3,Step4
+            Step1, Step2, Step3, Step4
         },
-        data(){
+        data() {
             return {
-                currentStep:2,
-                steps:['Step1','Step2','Step3','Step4'],
-                advert:{
-                    city:null,
-                    category:null
+                currentStep: 2,
+                steps: ['Step1', 'Step2', 'Step3', 'Step4'],
+                advert: {
+                    city: null,
+                    category: null,
+                    title: '',
+                    description: '',
+                    min: 0,
+                    max: 0,
+                    exchange_width: ''
                 }
 
             }
         },
-        created(){
+        created() {
 
-            window.EventBus.$on('step-pass',(info)=>{
-                if(info.step===1){
-                    this.advert.city=info.data.city;
-                    this.advert.category=info.data.category;
+            window.EventBus.$on('step-pass', (info) => {
+                if (info.step === 1) {
+                    this.advert.city = info.data.city;
+                    this.advert.category = info.data.category;
+                }
+                else if (info.step === 2) {
+                    this.advert.title = info.data.title;
+                    this.advert.description = info.data.description;
+                    this.advert.min = info.data.min;
+                    this.advert.max = info.data.max;
+                    this.advert.exchange_width = info.data.exchange_width;
                 }
                 this.currentStep++;
             });
-            window.EventBus.$on('step-back',()=>{
+            window.EventBus.$on('step-back', () => {
                 this.currentStep--;
             })
         }
@@ -68,13 +84,15 @@
         color: #2c3e50;
         margin-top: 60px;
     }
-    .step-title{
-        margin-top:1rem;
+
+    .step-title {
+        margin-top: 1rem;
         display: flex;
         justify-content: center;
         align-content: center;
     }
-    .step-title h2{
+
+    .step-title h2 {
         font-size: 48px;
         font-weight: 200;
         text-transform: uppercase;

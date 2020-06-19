@@ -170,5 +170,8 @@ return [
         'time'                  => 'heure',
         'available'             => 'disponible',
         'size'                  => 'taille',
+        'category'              => 'catégorie',
+        'min'                   => 'prix minimum de votre pièce',
+        'max'                   => 'prix maximum de votre pièce',
     ],
 ];

@@ -1934,6 +1934,10 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
 
 
 
@@ -1952,7 +1956,12 @@ __webpack_require__.r(__webpack_exports__);
       steps: ['Step1', 'Step2', 'Step3', 'Step4'],
       advert: {
         city: null,
-        category: null
+        category: null,
+        title: '',
+        description: '',
+        min: 0,
+        max: 0,
+        exchange_width: ''
       }
     };
   },
@@ -1963,6 +1972,12 @@ __webpack_require__.r(__webpack_exports__);
       if (info.step === 1) {
         _this.advert.city = info.data.city;
         _this.advert.category = info.data.category;
+      } else if (info.step === 2) {
+        _this.advert.title = info.data.title;
+        _this.advert.description = info.data.description;
+        _this.advert.min = info.data.min;
+        _this.advert.max = info.data.max;
+        _this.advert.exchange_width = info.data.exchange_width;
       }
 
       _this.currentStep++;
@@ -2083,6 +2098,8 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vform__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vform */ "./node_modules/vform/dist/vform.common.js");
+/* harmony import */ var vform__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(vform__WEBPACK_IMPORTED_MODULE_0__);
 //
 //
 //
@@ -2120,30 +2137,57 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+
 /* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    Form: vform__WEBPACK_IMPORTED_MODULE_0__["Form"],
+    HasError: vform__WEBPACK_IMPORTED_MODULE_0__["HasError"]
+  },
   data: function data() {
     return {
-      pass: false,
-      name2: ''
+      title: '',
+      exchange_width: '',
+      min: 0,
+      max: 0,
+      description: '',
+      form: new vform__WEBPACK_IMPORTED_MODULE_0__["Form"]()
     };
   },
   methods: {
     validation: function validation() {
-      if (!this.pass) {
-        alert('validation has beenn failed');
-      } else {
-        window.EventBus.$emit('step-pass');
-      }
+      var _this = this;
+
+      this.form.title = this.title;
+      this.form.exchange_width = this.exchange_width;
+      this.form.min = this.min;
+      this.form.max = this.max;
+      this.form.description = this.description;
+      this.form.post('/step2').then(function (res) {
+        EventBus.$emit('step-pass', {
+          step: 2,
+          data: {
+            title: _this.title,
+            description: _this.description,
+            min: _this.min,
+            max: _this.max,
+            exchange_width: _this.exchange_width
+          }
+        });
+      })["catch"](function (error) {
+        return console.log(error);
+      });
     },
     back: function back() {
       window.EventBus.$emit('step-back');
     }
   },
-  computed: {
-    isValid: function isValid() {
-      return this.pass;
-    }
-  }
+  computed: {}
 });
 
 /***/ }),
@@ -6843,7 +6887,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 
 // module
-exports.push([module.i, "\n#stepper {\n    font-family: Avenir, Helvetica, Arial, sans-serif;\n    -webkit-font-smoothing: antialiased;\n    -moz-osx-font-smoothing: grayscale;\n    text-align: center;\n    color: #2c3e50;\n    margin-top: 60px;\n}\n.step-title{\n    margin-top:1rem;\n    display: flex;\n    justify-content: center;\n    align-content: center;\n}\n.step-title h2{\n    font-size: 48px;\n    font-weight: 200;\n    text-transform: uppercase;\n    align-self: center;\n    padding-left: 20px;\n}\n", ""]);
+exports.push([module.i, "\n#stepper {\n    font-family: Avenir, Helvetica, Arial, sans-serif;\n    -webkit-font-smoothing: antialiased;\n    -moz-osx-font-smoothing: grayscale;\n    text-align: center;\n    color: #2c3e50;\n    margin-top: 60px;\n}\n.step-title {\n    margin-top: 1rem;\n    display: flex;\n    justify-content: center;\n    align-content: center;\n}\n.step-title h2 {\n    font-size: 48px;\n    font-weight: 200;\n    text-transform: uppercase;\n    align-self: center;\n    padding-left: 20px;\n}\n", ""]);
 
 // exports
 
@@ -6881,7 +6925,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\nform[data-v-3bf3e5fd] {\n    margin-top: 2rem;\n    display: grid;\n    grid-template-columns: repeat(2, 1fr);\n    text-align: left;\n    padding: 0 4rem;\n    padding-bottom: 4rem;\n}\n.form-group *[data-v-3bf3e5fd]:nth-child(2) {\n    float: left;\n}\n.price[data-v-3bf3e5fd]{\n    display: flex;\n    flex-direction: column;\n    justify-content: flex-start;\n}\n.form-group[data-v-3bf3e5fd]{\n    margin: 0;\n}\nform  .form-group[data-v-3bf3e5fd]{\n    margin-bottom: .4rem;\n}\n", ""]);
+exports.push([module.i, "\n.error-text[data-v-3bf3e5fd]{\n    clear: both;\n}\nform[data-v-3bf3e5fd] {\n    margin-top: 2rem;\n    display: grid;\n    grid-template-columns: repeat(2, 1fr);\n    text-align: left;\n    padding: 0 4rem;\n    padding-bottom: 4rem;\n}\n.form-group *[data-v-3bf3e5fd]:nth-child(2) {\n    float: left;\n}\n.price[data-v-3bf3e5fd] {\n    display: flex;\n    flex-direction: column;\n    justify-content: flex-start;\n}\n.form-group[data-v-3bf3e5fd] {\n    margin: 0;\n}\nform .form-group[data-v-3bf3e5fd] {\n    margin-bottom: .4rem;\n}\n\n\n", ""]);
 
 // exports
 
@@ -46404,7 +46448,7 @@ var render = function() {
           [
             _c("span", { staticClass: "step-count" }, [_vm._v("1")]),
             _c("span", { staticClass: "step-title" }, [
-              _vm._v("Commencez par\n                l’essentiel")
+              _vm._v("Commencez par\n                    l’essentiel")
             ])
           ]
         ),
@@ -46426,7 +46470,7 @@ var render = function() {
           [
             _c("span", { staticClass: "step-count" }, [_vm._v("3")]),
             _c("span", { staticClass: "step-title" }, [
-              _vm._v("Photos\n                l’essentiel")
+              _vm._v("Photos\n                    l’essentiel")
             ])
           ]
         ),
@@ -46664,7 +46708,210 @@ var render = function() {
   return _c("div", { staticClass: "step-body" }, [
     _vm._m(0),
     _vm._v(" "),
-    _vm._m(1),
+    _c("form", { attrs: { action: "" } }, [
+      _c(
+        "div",
+        { staticClass: "form-group" },
+        [
+          _c("label", { staticClass: "required", attrs: { for: "title" } }, [
+            _vm._v("Titre de l'annonce")
+          ]),
+          _vm._v(" "),
+          _c("input", {
+            directives: [
+              {
+                name: "model",
+                rawName: "v-model",
+                value: _vm.title,
+                expression: "title"
+              }
+            ],
+            staticClass: "form-input",
+            attrs: { type: "text", name: "title", id: "title" },
+            domProps: { value: _vm.title },
+            on: {
+              input: function($event) {
+                if ($event.target.composing) {
+                  return
+                }
+                _vm.title = $event.target.value
+              }
+            }
+          }),
+          _vm._v(" "),
+          _c("has-error", {
+            staticClass: "error-text",
+            attrs: { form: _vm.form, field: "title" }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c("div", { staticClass: "form-group" }, [
+        _c("label", { attrs: { for: "exchange_width" } }, [
+          _vm._v("Que voulez-vous à la place?")
+        ]),
+        _vm._v(" "),
+        _c("input", {
+          directives: [
+            {
+              name: "model",
+              rawName: "v-model",
+              value: _vm.exchange_width,
+              expression: "exchange_width"
+            }
+          ],
+          staticClass: "form-input",
+          attrs: { type: "text", id: "exchange_width", name: "exchange_width" },
+          domProps: { value: _vm.exchange_width },
+          on: {
+            input: function($event) {
+              if ($event.target.composing) {
+                return
+              }
+              _vm.exchange_width = $event.target.value
+            }
+          }
+        })
+      ]),
+      _vm._v(" "),
+      _c(
+        "div",
+        {
+          staticClass: "form-group",
+          staticStyle: { display: "flex", "flex-direction": "column" }
+        },
+        [
+          _c(
+            "label",
+            { staticClass: "required", attrs: { for: "description" } },
+            [_vm._v("Description de l'annonce")]
+          ),
+          _vm._v(" "),
+          _c("textarea", {
+            directives: [
+              {
+                name: "model",
+                rawName: "v-model",
+                value: _vm.description,
+                expression: "description"
+              }
+            ],
+            staticClass: "form-input",
+            staticStyle: { resize: "vertical" },
+            attrs: {
+              rows: "10",
+              type: "text",
+              id: "description",
+              name: "description"
+            },
+            domProps: { value: _vm.description },
+            on: {
+              input: function($event) {
+                if ($event.target.composing) {
+                  return
+                }
+                _vm.description = $event.target.value
+              }
+            }
+          }),
+          _vm._v(" "),
+          _c("has-error", {
+            staticClass: "error-text",
+            attrs: { form: _vm.form, field: "description" }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c("div", { staticClass: "price" }, [
+        _c(
+          "div",
+          { staticClass: "form-group" },
+          [
+            _c("label", { staticClass: "required", attrs: { for: "min" } }, [
+              _vm._v("Le prix minimum de votre pièce (DH)")
+            ]),
+            _vm._v(" "),
+            _c("input", {
+              directives: [
+                {
+                  name: "model",
+                  rawName: "v-model",
+                  value: _vm.min,
+                  expression: "min"
+                }
+              ],
+              staticClass: "form-input",
+              attrs: {
+                type: "number",
+                placeholder: "0",
+                id: "min",
+                name: "min"
+              },
+              domProps: { value: _vm.min },
+              on: {
+                input: function($event) {
+                  if ($event.target.composing) {
+                    return
+                  }
+                  _vm.min = $event.target.value
+                }
+              }
+            }),
+            _vm._v(" "),
+            _c("has-error", {
+              staticClass: "error-text",
+              attrs: { form: _vm.form, field: "min" }
+            })
+          ],
+          1
+        ),
+        _vm._v(" "),
+        _c(
+          "div",
+          { staticClass: "form-group" },
+          [
+            _c("label", { staticClass: "required", attrs: { for: "max" } }, [
+              _vm._v("Le prix maximum de votre pièce (DH)")
+            ]),
+            _vm._v(" "),
+            _c("input", {
+              directives: [
+                {
+                  name: "model",
+                  rawName: "v-model",
+                  value: _vm.max,
+                  expression: "max"
+                }
+              ],
+              staticClass: "form-input",
+              attrs: {
+                type: "number",
+                placeholder: "0",
+                id: "max",
+                name: "max"
+              },
+              domProps: { value: _vm.max },
+              on: {
+                input: function($event) {
+                  if ($event.target.composing) {
+                    return
+                  }
+                  _vm.max = $event.target.value
+                }
+              }
+            }),
+            _vm._v(" "),
+            _c("has-error", {
+              staticClass: "error-text",
+              attrs: { form: _vm.form, field: "max" }
+            })
+          ],
+          1
+        )
+      ])
+    ]),
     _vm._v(" "),
     _c(
       "button",
@@ -46706,77 +46953,6 @@ var staticRenderFns = [
       _c("img", { attrs: { src: "/template/img/threeBalls.svg", alt: "" } }),
       _vm._v(" "),
       _c("h2", [_vm._v("Décrivez-nous votre annonce")])
-    ])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("form", { attrs: { action: "" } }, [
-      _c("div", { staticClass: "form-group" }, [
-        _c("label", { staticClass: "required", attrs: { for: "title" } }, [
-          _vm._v("Titre de l'annonce")
-        ]),
-        _vm._v(" "),
-        _c("input", {
-          staticClass: "form-input",
-          attrs: { type: "text", name: "title", id: "title" }
-        })
-      ]),
-      _vm._v(" "),
-      _c("div", { staticClass: "form-group" }, [
-        _c("label", { attrs: { for: "exchange_width" } }, [
-          _vm._v("Que voulez-vous à la place?")
-        ]),
-        _vm._v(" "),
-        _c("input", {
-          staticClass: "form-input",
-          attrs: { type: "text", id: "exchange_width", name: "exchange_width" }
-        })
-      ]),
-      _vm._v(" "),
-      _c("div", { staticClass: "form-group" }, [
-        _c(
-          "label",
-          { staticClass: "required", attrs: { for: "description" } },
-          [_vm._v("Description de votre annonce")]
-        ),
-        _vm._v(" "),
-        _c("textarea", {
-          staticClass: "form-input",
-          staticStyle: { resize: "vertical" },
-          attrs: {
-            rows: "10",
-            type: "text",
-            id: "description",
-            name: "description"
-          }
-        })
-      ]),
-      _vm._v(" "),
-      _c("div", { staticClass: "price" }, [
-        _c("div", { staticClass: "form-group" }, [
-          _c("label", { staticClass: "required", attrs: { for: "min" } }, [
-            _vm._v("Le prix minimum de votre pièce (DH)")
-          ]),
-          _vm._v(" "),
-          _c("input", {
-            staticClass: "form-input",
-            attrs: { type: "number", placeholder: "0", id: "min", name: "min" }
-          })
-        ]),
-        _vm._v(" "),
-        _c("div", { staticClass: "form-group" }, [
-          _c("label", { staticClass: "required", attrs: { for: "max" } }, [
-            _vm._v("Le prix maximum de votre pièce (DH)")
-          ]),
-          _vm._v(" "),
-          _c("input", {
-            staticClass: "form-input",
-            attrs: { type: "number", placeholder: "0", id: "max", name: "max" }
-          })
-        ])
-      ])
     ])
   }
 ]
