@@ -8,8 +8,7 @@
                 <div class="step-icon" :class="{'active':currentStep==2}"><span class="step-count">2</span><span
                         class="step-title">Décrivez-nous votre annonce</span></div>
                 <div class="step-icon" :class="{'active':currentStep==3}"><span class="step-count">3</span><span
-                        class="step-title">Photos
-                        l’essentiel</span></div>
+                        class="step-title">Photos</span></div>
                 <div class="step-icon" :class="{'active':currentStep==4}"><span class="step-count">4</span><span
                         class="step-title">Vos informations</span></div>
             </div>
@@ -38,7 +37,7 @@
         },
         data() {
             return {
-                currentStep: 2,
+                currentStep: 4,
                 steps: ['Step1', 'Step2', 'Step3', 'Step4'],
                 advert: {
                     city: null,
@@ -47,7 +46,8 @@
                     description: '',
                     min: 0,
                     max: 0,
-                    exchange_width: ''
+                    exchange_width: '',
+                    photos:[]
                 }
 
             }
@@ -65,6 +65,9 @@
                     this.advert.min = info.data.min;
                     this.advert.max = info.data.max;
                     this.advert.exchange_width = info.data.exchange_width;
+                }
+                else if(info.step===3){
+                    this.advert.photos=info.data.photos;
                 }
                 this.currentStep++;
             });

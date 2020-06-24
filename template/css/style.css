@@ -1,3 +1,6 @@
+:root{
+    --primary-color:#1844FC;
+}
 *{
     margin: 0;
     padding: 0;
@@ -30,7 +33,7 @@ ul{
 }
 
 .form-input-error{
-    border-color: red;
+    border-color: red !important;
 }
 
 .error{

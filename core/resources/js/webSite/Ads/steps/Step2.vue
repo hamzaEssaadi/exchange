@@ -7,28 +7,28 @@
         <form action="">
             <div class="form-group">
                 <label for="title" class="required">Titre de l'annonce</label>
-                <input type="text" class="form-input" v-model="title" name="title" id="title">
+                <input type="text" class="form-input" :class="{'form-input-error':form.errors.has('title')}" v-model="title" name="title" id="title">
                 <has-error class="error-text" :form="form" field="title"></has-error>
             </div>
             <div class="form-group">
                 <label for="exchange_width">Que voulez-vous à la place?</label>
-                <input type="text" v-model="exchange_width" class="form-input" id="exchange_width" name="exchange_width">
+                <input   type="text" v-model="exchange_width" class="form-input" id="exchange_width" name="exchange_width">
             </div>
             <div class="form-group" style="display: flex;flex-direction: column">
                 <label for="description" class="required">Description de l'annonce</label>
-                <textarea  v-model="description" style="resize: vertical" rows="10" type="text" class="form-input" id="description"
+                <textarea :class="{'form-input-error':form.errors.has('description')}"  v-model="description" style="resize: vertical" rows="10" type="text" class="form-input" id="description"
                           name="description"></textarea>
                 <has-error class="error-text" :form="form" field="description"></has-error>
             </div>
             <div class="price">
                 <div class="form-group">
                     <label for="min" class="required">Le prix minimum de votre pièce (DH)</label>
-                    <input type="number" v-model="min" placeholder="0" class="form-input" id="min" name="min">
+                    <input :class="{'form-input-error':form.errors.has('min')}" type="number" v-model="min" placeholder="0" class="form-input" id="min" name="min">
                     <has-error  class="error-text" :form="form" field="min"></has-error>
                 </div>
                 <div class="form-group">
                     <label for="max" class="required">Le prix maximum de votre pièce (DH)</label>
-                    <input type="number" v-model="max" placeholder="0" class="form-input" id="max" name="max">
+                    <input :class="{'form-input-error':form.errors.has('max')}" type="number" v-model="max" placeholder="0" class="form-input" id="max" name="max">
                     <has-error class="error-text" :form="form" field="max"></has-error>
 
                 </div>
@@ -36,7 +36,7 @@
 
         </form>
         <button id="next" @click.prevent="validation" class="btn">Continuer</button>
-        <button id="back" @click.prevent="back" class="btn btn-white prev">Back</button>
+        <button id="back" @click.prevent="back" class="btn btn-white prev">Retour</button>
 
     </div>
 </template>
@@ -63,7 +63,7 @@
                 this.form.min=this.min;
                 this.form.max=this.max;
                 this.form.description=this.description;
-                this.form.post('/step2').then(res=>{
+                this.form.post('/ad/step2').then(res=>{
                     EventBus.$emit('step-pass',{
                         step:2,
                         data:{

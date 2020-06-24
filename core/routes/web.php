@@ -49,11 +49,17 @@ middleware('client.emails.verified');
 Route::get('/','IndexController@index');
 
 //create Advert
-Route::get('/create-ad','AdvertController@create')->name('advert.create');
+Route::get('/create-advert','AdvertController@create')->name('advert.create');
 Route::get('/categories','AdvertController@categories');
 Route::get('/cities','AdvertController@cities');
-Route::post('/step1','AdvertController@step1');
-Route::post('/step2','AdvertController@step2');
+Route::prefix('/ad')->group(function(){
+    Route::post('/step1','AdvertController@step1');
+    Route::post('/step2','AdvertController@step2');
+    Route::post('/step3','AdvertController@step3');
+    Route::post('/step4','AdvertController@step4');
+    Route::post('/upload-temporary','AdvertController@uploadImageToTempFolder');
+    Route::delete('/delete-photo','AdvertController@deletePhotoFromTempFolder');
+});
 
 
 

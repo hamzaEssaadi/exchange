@@ -8,7 +8,7 @@
         <form action="">
             <div class="form-group">
                 <label for="category" class="required">Catégorie</label>
-                <select name="category" id="category" class="form-input" v-model="category">
+                <select name="category" id="category" :class="{'form-input-error':form.errors.has('category')}" class="form-input" v-model="category">
                     <option disabled :value="0">Choisire une catégorie</option>
                     <option :value="category.id" :class="{'main-category':category.category_id==null}"
                             v-for="category in categories">{{category.label}}
@@ -18,7 +18,7 @@
             </div>
             <div class="form-group">
                 <label for="city" class="required">Ville</label>
-                <select name="city" id="city" class="form-input" v-model="city">
+                <select name="city" id="city" class="form-input" :class="{'form-input-error':form.errors.has('city')}" v-model="city">
                     <option :value="0" disabled>Choisire un ville</option>
                     <option :value="city.id" v-for="city in cities">{{city.name}}</option>
                 </select>
@@ -51,7 +51,7 @@
             validation() {
                 this.form.category = this.category;
                 this.form.city = this.city;
-                this.form.post('/step1').then(res => {
+                this.form.post('/ad/step1').then(res => {
                     EventBus.$emit('step-pass', {
                         step: 1, data: {
                             category:this.category,

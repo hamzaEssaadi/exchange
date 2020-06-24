@@ -114,6 +114,9 @@
 <script>
     var logout_url = '{{route('client.logout')}}';
     var csrf = '{{csrf_token()}}';
+    var url='{{url('/')}}';
+    var isLogged='{{auth('client')->check()}}'==='1'?true:false;
+
 </script>
 <script src="{{asset('template/js/main.js')}}"></script>
 <script src="{{asset('template/js/modal.js')}}"></script>

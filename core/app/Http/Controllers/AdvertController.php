@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Category;
 use App\City;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 
 class AdvertController extends Controller
 {
@@ -50,9 +51,45 @@ class AdvertController extends Controller
         $this->validate($request, [
             'min' => 'required|numeric',
             'max' => 'required|numeric|gte:min',
-            'description'=>'required',
-            'title'=>'required'
+            'description' => 'required',
+            'title' => 'required'
         ]);
-        return response()->json('validated',200);
+        return response()->json('validated', 200);
+    }
+
+    function step3(Request $request)
+    {
+        $photos = $request->photos;
+        if (count($photos) > 6)
+            return response()->json('bad request', 405);
+        $path = $this->publicTempPath();
+        foreach ($photos as $photo) {
+            if (!File::exists($path . '/' . $photo['name']))
+                return response()->json('bad request', 405);
+        }
+        return response()->json('validated', 200);
+    }
+
+    function step4(Request $request){
+    }
+
+
+    function uploadImageToTempFolder(Request $request)
+    {
+        $this->validate($request, [
+            'imageData' => 'required|image|max:2048'
+        ]);
+        $imageData = $request->file('imageData');
+        $path = $this->uploadFile($imageData, null, true);
+        return response()->json($path, 200);
+    }
+
+    function deletePhotoFromTempFolder(Request $request)
+    {
+        $this->validate($request, [
+            'name' => 'required'
+        ]);
+        $this->deleteFile($request->name, $path = null, true);
+        return response()->json($request->name, 200);
     }
 }
